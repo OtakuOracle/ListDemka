@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TaxiOrder"
+        mc:Ignorable="d"
+        x:Class="TaxiOrder.ViewingServices"
+		x:CompileBindings="False"
+        Title="Услуги">
+    <DockPanel>
+		<StackPanel 
+			DockPanel.Dock="Top"
+			Height="40" Orientation="Horizontal">
+			<TextBox
+				x:Name="SearchBox"
+				Width="200"/>
+			<ComboBox
+				VerticalAlignment="Center"
+				Width="100"
+				x:Name="ManufactureBox"/>
+			<ComboBox
+				VerticalAlignment="Center"
+				Width="100"
+				x:Name="SortBox"/>
+				<ComboBoxItem>
+				без сорт.
+				</ComboBoxItem>
+			    <ComboBoxItem>
+				убыв.
+			    </ComboBoxItem>
+			</ComboBox>
+			<TextBlock/>
+		</StackPanel>
+		<ListBox x:Name="ProductBox">
+			<ListBox.ItemsPanel>
+				<ItemsPanelTemplate>
+					<UniformGrid Columns="3"/>
+				</ItemsPanelTemplate>
+			</ListBox.ItemsPanel>
+			<ListBox.ItemTemplate>
+				<DataTemplate>
+					<Border
+						BorderBrush="Gray"
+						BorderThickness="1"
+						Padding="5">
+						<StackPanel HorizontalAlignment="Center">
+							<Image
+								Sourse="{Binding Image}"
+								Width="100"
+								Height="100"
+								/>
+							<TextBlock
+								Text="{Binding Title}"
+							    TextWrapping="Wrap"
+								TextAllignment="Center"
+								/>
+							<TextBlock
+								Text="{Binding Cost}"
+								TextAllignment="Center"
+								/>
+						</StackPanel>
+						
+					</Border>
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
+    </DockPanel> 
+</Window>
+
+
